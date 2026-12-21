@@ -35,3 +35,31 @@
 
 # clang-tidy output
 /clang-tidy-fixes.patch
+
+# In-source bootstrap build
+/Bootstrap.cmk/
+/bin/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+cmake_install.cmake
+*.a
+/*.qs
+/CMakeCPackOptions.cmake
+/CPackConfig.cmake
+/CPackSourceConfig.cmake
+/CTestCustom.cmake
+/Source/CPack/cmCPackConfigure.h
+/Source/Checks/*-build/
+/Source/CursesDialog/form/cmFormConfigure.h
+/Source/cmConfigure.h
+/Source/cmVersionConfig.h
+/Source/cmsys/
+/Tests/EnforceConfig.cmake
+/Utilities/cmSTL.hxx
+/Utilities/cmThirdParty.h
+/Utilities/cmexpat/expat_config.h
+/Utilities/cmlibarchive/cmake.tmp/
+/Utilities/cmlibarchive/config.h
+/Utilities/cmliblzma/config.h
+/cmake_uninstall.cmake
