@@ -5,6 +5,9 @@
 CMakeFindFrameworks
 -------------------
 
+.. deprecated:: 3.31
+  This module does nothing, unless policy :policy:`CMP0173` is set to ``OLD``.
+
 helper module to find OSX frameworks
 
 This module reads hints about search locations from variables::
@@ -12,17 +15,43 @@ This module reads hints about search locations from variables::
   CMAKE_FIND_FRAMEWORK_EXTRA_LOCATIONS - Extra directories
 #]=======================================================================]
 
+cmake_policy(GET CMP0173 _cmp0173)
+if(_cmp0173 STREQUAL "NEW")
+  message(FATAL_ERROR
+    "CMakeFindFrameworks.cmake is not maintained and lacks support for more "
+    "recent framework handling. It will be removed in a future version of "
+    "CMake. Update the code to use find_library() instead. "
+    "Use of this module is now an error according to policy CMP0173."
+  )
+elseif(_cmp0173 STREQUAL "")
+  # CMake will have already emitted the standard policy warning for the point
+  # of inclusion. We only need to add the context-specific info here.
+  message(AUTHOR_WARNING
+    "CMakeFindFrameworks.cmake is not maintained and lacks support for more "
+    "recent framework handling. It will be removed in a future version of "
+    "CMake. Update the code to use find_library() instead."
+  )
+endif ()
+unset(_cmp0173)
+
 if(NOT CMAKE_FIND_FRAMEWORKS_INCLUDED)
   set(CMAKE_FIND_FRAMEWORKS_INCLUDED 1)
   macro(CMAKE_FIND_FRAMEWORKS fwk)
     set(${fwk}_FRAMEWORKS)
     if(APPLE)
+      # 'Frameworks' directory from Brew (Apple Silicon and Intel)
+      if(CMAKE_SYSTEM_PROCESSOR STREQUAL "arm64")
+        set(_brew_framework_path /opt/homebrew/Frameworks)
+      else()
+        set(_brew_framework_path /usr/local/Frameworks)
+      endif()
+
       file(TO_CMAKE_PATH "$ENV{CMAKE_FRAMEWORK_PATH}" _cmff_CMAKE_FRAMEWORK_PATH)
       set(_cmff_search_paths
             ${CMAKE_FRAMEWORK_PATH}
             ${_cmff_CMAKE_FRAMEWORK_PATH}
             ~/Library/Frameworks
-            /usr/local/Frameworks
+            ${_brew_framework_path}
             /Library/Frameworks
             /System/Library/Frameworks
             /Network/Library/Frameworks

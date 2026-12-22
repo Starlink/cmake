@@ -11,6 +11,12 @@
 // NOLINTNEXTLINE(bugprone-reserved-identifier)
 #  define _XOPEN_SOURCE 700
 #endif
+#if defined(__APPLE__)
+// Restore Darwin APIs removed by _POSIX_C_SOURCE:
+//   aligned_alloc
+// NOLINTNEXTLINE(bugprone-reserved-identifier)
+#  define _DARWIN_C_SOURCE
+#endif
 
 #include "cmLoadCommandCommand.h"
 
@@ -55,7 +61,7 @@ struct SignalHandlerGuard
 {
   explicit SignalHandlerGuard(const char* name)
   {
-    LastName = name != nullptr ? name : "????";
+    LastName = name ? name : "????";
 
     signal(SIGSEGV, TrapsForSignals);
 #ifdef SIGBUS
@@ -91,12 +97,12 @@ struct LoadedCommandImpl : cmLoadedCommandInfo
   {
     if (this->Destructor) {
       SignalHandlerGuard guard(this->Name);
-#if defined(__NVCOMPILER)
+#if defined(__NVCOMPILER) || defined(__LCC__)
       static_cast<void>(guard); // convince compiler var is used
 #endif
       this->Destructor(this);
     }
-    if (this->Error != nullptr) {
+    if (this->Error) {
       free(this->Error);
     }
   }
@@ -107,7 +113,7 @@ struct LoadedCommandImpl : cmLoadedCommandInfo
   int DoInitialPass(cmMakefile* mf, int argc, char* argv[])
   {
     SignalHandlerGuard guard(this->Name);
-#if defined(__NVCOMPILER)
+#if defined(__NVCOMPILER) || defined(__LCC__)
     static_cast<void>(guard); // convince compiler var is used
 #endif
     return this->InitialPass(this, mf, argc, argv);
@@ -116,7 +122,7 @@ struct LoadedCommandImpl : cmLoadedCommandInfo
   void DoFinalPass(cmMakefile* mf)
   {
     SignalHandlerGuard guard(this->Name);
-#if defined(__NVCOMPILER)
+#if defined(__NVCOMPILER) || defined(__LCC__)
     static_cast<void>(guard); // convince compiler var is used
 #endif
     this->FinalPass(this, mf);

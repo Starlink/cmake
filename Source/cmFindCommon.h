@@ -11,6 +11,7 @@
 
 #include "cmPathLabel.h"
 #include "cmSearchPath.h"
+#include "cmWindowsRegistry.h"
 
 class cmExecutionStatus;
 class cmMakefile;
@@ -80,7 +81,8 @@ protected:
   void InitializeSearchPathGroups();
 
   /** Place a set of search paths under the search roots.  */
-  void RerootPaths(std::vector<std::string>& paths);
+  void RerootPaths(std::vector<std::string>& paths,
+                   std::string* debugBuffer = nullptr);
 
   /** Get ignored paths from CMAKE_[SYSTEM_]IGNORE_PATH variables.  */
   void GetIgnoredPaths(std::vector<std::string>& ignore);
@@ -96,7 +98,8 @@ protected:
     No,
     Yes,
   };
-  void ComputeFinalPaths(IgnorePaths ignorePaths);
+  void ComputeFinalPaths(IgnorePaths ignorePaths,
+                         std::string* debugBuffer = nullptr);
 
   /** Compute the current default root path mode.  */
   void SelectDefaultRootPathMode();
@@ -130,6 +133,8 @@ protected:
   bool NoCMakeEnvironmentPath;
   bool NoSystemEnvironmentPath;
   bool NoCMakeSystemPath;
+  bool NoCMakeInstallPath;
+  cmWindowsRegistry::View RegistryView = cmWindowsRegistry::View::Target;
 
   std::vector<std::string> SearchPathSuffixes;
 

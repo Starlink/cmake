@@ -10,8 +10,13 @@ run_cmake(paxr)
 run_cmake(paxr-bz2)
 run_cmake(zip)
 
+run_cmake(working-directory)
+
 # Extracting only selected files or directories
 run_cmake(zip-filtered)
+
+run_cmake(create-missing-args)
+run_cmake(extract-missing-args)
 
 run_cmake(unsupported-format)
 run_cmake(zip-with-bad-compression)
