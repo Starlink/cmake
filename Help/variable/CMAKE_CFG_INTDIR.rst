@@ -18,8 +18,7 @@ Example values:
 
 ::
 
-  $(ConfigurationName) = Visual Studio 9
-  $(Configuration)     = Visual Studio 10
+  $(Configuration)     = Visual Studio
   $(CONFIGURATION)     = Xcode
   .                    = Make-based tools
   .                    = Ninja

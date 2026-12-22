@@ -4,38 +4,39 @@
 
 #include "cmConfigure.h" // IWYU pragma: keep
 
-#include <cstddef>
 #include <iosfwd>
 #include <memory>
 #include <string>
 #include <vector>
 
 #include "cmInstallGenerator.h"
-#include "cmListFileCache.h"
-#include "cmScriptGenerator.h"
 
 class cmExportInstallFileGenerator;
 class cmExportSet;
+class cmListFileBacktrace;
 class cmLocalGenerator;
 
 /** \class cmInstallExportGenerator
- * \brief Generate rules for creating an export files.
+ * \brief Support class for generating rules for creating export files.
  */
 class cmInstallExportGenerator : public cmInstallGenerator
 {
 public:
-  cmInstallExportGenerator(cmExportSet* exportSet, std::string const& dest,
-                           std::string file_permissions,
-                           const std::vector<std::string>& configurations,
-                           std::string const& component, MessageLevel message,
-                           bool exclude_from_all, std::string filename,
-                           std::string name_space, bool exportOld,
-                           bool android, cmListFileBacktrace backtrace);
+  cmInstallExportGenerator(cmExportSet* exportSet, std::string destination,
+                           std::string filePermissions,
+                           std::vector<std::string> const& configurations,
+                           std::string component, MessageLevel message,
+                           bool excludeFromAll, std::string filename,
+                           std::string targetNamespace,
+                           std::string cxxModulesDirectory,
+                           cmListFileBacktrace backtrace);
   cmInstallExportGenerator(const cmInstallExportGenerator&) = delete;
   ~cmInstallExportGenerator() override;
 
   cmInstallExportGenerator& operator=(const cmInstallExportGenerator&) =
     delete;
+
+  virtual char const* InstallSubcommand() const = 0;
 
   cmExportSet* GetExportSet() { return this->ExportSet; }
 
@@ -50,22 +51,25 @@ public:
   std::string const& GetDestination() const { return this->Destination; }
   std::string GetDestinationFile() const;
   std::string GetFileName() const { return this->FileName; }
+  std::string GetTempDir() const;
+  std::string GetCxxModuleDirectory() const
+  {
+    return this->CxxModulesDirectory;
+  }
 
 protected:
   void GenerateScript(std::ostream& os) override;
   void GenerateScriptConfigs(std::ostream& os, Indent indent) override;
   void GenerateScriptActions(std::ostream& os, Indent indent) override;
-  void GenerateImportFile(cmExportSet const* exportSet);
-  void GenerateImportFile(const char* config, cmExportSet const* exportSet);
+  std::string TempDirCalculate() const;
   void ComputeTempDir();
-  size_t GetMaxConfigLength() const;
 
   cmExportSet* const ExportSet;
   std::string const FilePermissions;
   std::string const FileName;
   std::string const Namespace;
-  bool const ExportOld;
-  cmLocalGenerator* LocalGenerator;
+  std::string const CxxModulesDirectory;
+  cmLocalGenerator* LocalGenerator = nullptr;
 
   std::string TempDir;
   std::string MainImportFile;

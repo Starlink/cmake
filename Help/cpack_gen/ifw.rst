@@ -14,7 +14,7 @@ Overview
 
 This :manual:`cpack generator <cpack-generators(7)>` generates
 configuration and meta information for the `Qt Installer Framework
-<http://doc.qt.io/qtinstallerframework/index.html>`_ (QtIFW),
+<https://doc.qt.io/qtinstallerframework/index.html>`_ (QtIFW),
 and runs QtIFW tools to generate a Qt installer.
 
 QtIFW provides tools and utilities to create installers for
@@ -272,6 +272,16 @@ Package
 
  A list of images to be shown on the ``PerformInstallationPage``. These
  must be absolute paths and the images must be in PNG format.
+
+ This feature is available for QtIFW 4.0.0 and later.
+
+.. variable:: CPACK_IFW_PACKAGE_PRODUCT_IMAGE_URLS
+
+ .. versionadded:: 3.31
+
+ A list of URLs associated with the ProductImages.
+ Only used if  ``CPACK_IFW_PACKAGE_PRODUCT_IMAGES`` is defined
+ and it has the same size.
 
  This feature is available for QtIFW 4.0.0 and later.
 

@@ -56,6 +56,13 @@
     "flags": []
   },
   {
+    "name": "CLRSupport",
+    "switch": "clr:netcore",
+    "comment": ".NET Core Runtime Support",
+    "value": "NetCore",
+    "flags": []
+  },
+  {
     "name": "WarningLevel",
     "switch": "W0",
     "comment": "Turn Off All Warnings",
@@ -400,7 +407,7 @@
   },
   {
     "name": "EnableEnhancedInstructionSet",
-    "switch": "",
+    "switch": "arch:NotSet",
     "comment": "Not Set",
     "value": "NotSet",
     "flags": []
@@ -487,6 +494,13 @@
     "switch": "std:c++20",
     "comment": "ISO C++20 Standard",
     "value": "stdcpp20",
+    "flags": []
+  },
+  {
+    "name": "LanguageStandard",
+    "switch": "std:c++23preview",
+    "comment": "Preview - ISO C++23 Standard",
+    "value": "stdcpp23",
     "flags": []
   },
   {
@@ -1085,7 +1099,7 @@
   {
     "name": "GenerateModuleDependencies",
     "switch": "sourceDependencies:directives",
-    "comment": "Generate Module Dependenices File",
+    "comment": "Generate Module Dependencies File",
     "value": "true",
     "flags": [
       "Continue"
@@ -1285,6 +1299,17 @@
     "value": "",
     "flags": [
       "UserValue",
+      "UserRequired",
+      "SemicolonAppendable"
+    ]
+  },
+  {
+    "name": "ForcedIncludeFiles",
+    "switch": "FI",
+    "comment": "Forced Include File",
+    "value": "",
+    "flags": [
+      "UserFollowing",
       "SemicolonAppendable"
     ]
   },
@@ -1389,7 +1414,16 @@
     "comment": "Module Output File Name",
     "value": "",
     "flags": [
-      "UserValue"
+      "UserFollowing"
+    ]
+  },
+  {
+    "name": "ModuleDependenciesFile",
+    "switch": "scanDependencies",
+    "comment": "Module Dependencies File Name",
+    "value": "",
+    "flags": [
+      "UserFollowing"
     ]
   },
   {
